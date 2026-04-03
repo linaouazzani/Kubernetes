@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kuard-deployment
+  labels:
+    app: kuard
+spec: # ici commence la spécification du ReplicaSet
+  replicas: 2 # nombre d'exemplaires du pod à lancer
+  selector:
+    matchLabels:
+      app: kuard # le replicatSet s'occupe des pods ayant le label "kuard"
+  template: # ici commence la spécification du pod
+    metadata:
+      labels:
+        app: kuard # le label doit correspondre à celui du ReplicaSet
+    spec:
+      containers:
+      - name: kuard
+        image: jmutai/kuard-amd64
+        ports:
+        - containerPort: 8080 # port sur lequel écoute le conteneur

@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kuard-ingress
+  annotations:
+    cert-manager.io/cluster-issuer: letsencryptcluster
+    # NAMESPACE est à remplacer par le nom du namespace dans lequel vous travaillez
+    traefik.ingress.kubernetes.io/router.middlewares: ouazzanichahdi-auth@kubernetescrd
+spec:
+  rules:
+    - host: masuperapp.ptut1.chl.connected-health.fr
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: kuard-service
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - masuperapp.ptut1.chl.connected-health.fr
+      secretName: keycloak-cert
